@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────────────────────────────────────────────
+   FitForge — "Clay & Ink" design tokens
+   Warm paper neutrals, one terracotta accent,
+   hairline grid structure. Light is the hero,
+   dark is a true warm-charcoal counterpart.
+   ─────────────────────────────────────────────── */
+:root {
+  color-scheme: light;
+  --paper: #f3eee6;
+  --surface: #fcfaf6;
+  --sunken: #ebe5d9;
+  --ink: #1c1815;
+  --ink-2: #5a5249;
+  --ink-3: #857c70;
+  --line: #ddd5c7;
+  --line-strong: #bdb3a1;
+
+  --clay: #b5451b;
+  --clay-hover: #9c3a14;
+  --clay-soft: #f4dfd3;
+  --on-clay: #ffffff;
+
+  --sage: #46663f;
+  --sage-soft: #dfe8d6;
+  --blue: #35597a;
+  --blue-soft: #d9e4ee;
+  --rose: #a0344b;
+  --rose-soft: #f2d9de;
+  --ochre: #8f6410;
+  --ochre-soft: #f2e6c4;
+
+  --grid: rgba(28, 24, 21, 0.05);
+  --shadow: 0 1px 0 rgba(28, 24, 21, 0.04), 0 18px 40px -24px rgba(60, 40, 20, 0.28);
+  --shadow-pop: 0 30px 80px -20px rgba(40, 25, 10, 0.35);
+}
+
+.dark {
+  color-scheme: dark;
+  --paper: #13100d;
+  --surface: #1b1713;
+  --sunken: #231e19;
+  --ink: #f4eee4;
+  --ink-2: #b7ad9d;
+  --ink-3: #7f766a;
+  --line: #322b24;
+  --line-strong: #4b4238;
+
+  --clay: #ea7544;
+  --clay-hover: #f08a5d;
+  --clay-soft: #3b2216;
+  --on-clay: #1a0d06;
+
+  --sage: #9cc291;
+  --sage-soft: #1f2b1d;
+  --blue: #96b9d6;
+  --blue-soft: #1a2631;
+  --rose: #ee93a5;
+  --rose-soft: #35191f;
+  --ochre: #e3b653;
+  --ochre-soft: #33280f;
+
+  --grid: rgba(255, 255, 255, 0.035);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.02), 0 18px 40px -24px rgba(0, 0, 0, 0.7);
+  --shadow-pop: 0 30px 80px -20px rgba(0, 0, 0, 0.8);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink-2);
+  --color-ink3: var(--ink-3);
+  --color-line: var(--line);
+  --color-linestrong: var(--line-strong);
+  --color-clay: var(--clay);
+  --color-clayhover: var(--clay-hover);
+  --color-claysoft: var(--clay-soft);
+  --color-onclay: var(--on-clay);
+  --color-sage: var(--sage);
+  --color-sagesoft: var(--sage-soft);
+  --color-blue: var(--blue);
+  --color-bluesoft: var(--blue-soft);
+  --color-rose: var(--rose);
+  --color-rosesoft: var(--rose-soft);
+  --color-ochre: var(--ochre);
+  --color-ochresoft: var(--ochre-soft);
+
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  ::selection {
+    background: var(--clay);
+    color: var(--on-clay);
+  }
+  :focus-visible {
+    outline: 2px solid var(--clay);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  button,
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  input[type="range"] {
+    accent-color: var(--clay);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+}
+
+@layer components {
+  /* the page grid texture */
+  .paper-grid {
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 56px 56px;
+    background-position: -1px -1px;
+  }
+
+  /* hairline bento: cells share 1px borders */
+  .bento {
+    display: grid;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .cell {
+    background: var(--surface);
+    min-width: 0;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+  }
+
+  .field {
+    width: 100%;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    border-radius: 0.875rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.9375rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field::placeholder {
+    color: var(--ink-3);
+  }
+  .field:hover {
+    border-color: var(--ink-3);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--clay);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--clay) 22%, transparent);
+  }
+  select.field {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23857c70' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+  }
+
+  .noscroll {
+    scrollbar-width: none;
+  }
+  .noscroll::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
